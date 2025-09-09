@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn: Historia y Evolución</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #000000de;
+            background: linear-gradient(135deg, #0077b5 0%, #004471 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            color: #0077b5;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Section Cards */
+        .section-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            color: #0077b5;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #0077b5;
+            font-weight: 700;
+        }
+
+        .subsection {
+            margin-bottom: 35px;
+        }
+
+        .subsection h3 {
+            color: #004471;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .subsection h3::before {
+            content: "▶";
+            color: #0077b5;
+            font-size: 0.8em;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #f3f9ff 0%, #e8f4fd 100%);
+            border-left: 5px solid #0077b5;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .highlight-box strong {
+            color: #004471;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-item {
+            background: linear-gradient(135deg, #0077b5, #005885);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 119, 181, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: scale(1.05);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, #0077b5, #004471);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding-left: 40px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 5px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #0077b5;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #0077b5;
+        }
+
+        .timeline-date {
+            font-weight: bold;
+            color: #0077b5;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .service-item {
+            background: linear-gradient(135deg, #f8fbff 0%, #f0f7ff 100%);
+            border-radius: 15px;
+            padding: 25px;
+            border: 2px solid #e1f0ff;
+            transition: all 0.3s ease;
+        }
+
+        .service-item:hover {
+            border-color: #0077b5;
+            box-shadow: 0 15px 40px rgba(0, 119, 181, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .service-item h4 {
+            color: #0077b5;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .service-item p {
+            color: #555;
+            line-height: 1.5;
+        }
+
+        /* Dashboard Plans */
+        .dashboard {
+            margin-top: 50px;
+        }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .plan-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 35px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plan-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #0077b5, #004471);
+        }
+
+        .plan-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(0, 119, 181, 0.2);
+            border-color: #0077b5;
+        }
+
+        .plan-card.featured {
+            border-color: #0077b5;
+            transform: scale(1.05);
+        }
+
+        .plan-card.featured::before {
+            background: linear-gradient(90deg, #ff6b35, #0077b5);
+        }
+
+        .plan-name {
+            font-size: 1.8rem;
+            color: #0077b5;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .plan-price {
+            font-size: 3rem;
+            color: #004471;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .plan-price span {
+            font-size: 1rem;
+            color: #666;
+        }
+
+        .plan-description {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .plan-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+            color: #555;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .plan-features li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #0077b5;
+            font-weight: bold;
+        }
+
+        .plan-button {
+            background: linear-gradient(135deg, #0077b5, #004471);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .plan-button:hover {
+            background: linear-gradient(135deg, #005885, #003355);
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 119, 181, 0.4);
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            color: white;
+            padding: 8px 40px;
+            transform: rotate(45deg);
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            .header, .section-card {
+                padding: 25px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 15px;
+            }
+            
+            .plans-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .plan-card.featured {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>LinkedIn: Historia y Evolución</h1>
+            <p>Un recorrido por la transformación de la red social profesional más importante del mundo, desde sus humildes inicios hasta convertirse en una plataforma global de más de 1,000 millones de usuarios.</p>
+        </div>
+
+        <!-- Modelo de Negocio Antiguo -->
+        <div class="section-card">
+            <h2 class="section-title">🏛️ Modelo de Negocio Antiguo (Inicios de LinkedIn)</h2>
+            
+            <div class="subsection">
+                <h3>Fundación y Primeros Años</h3>
+                
+                <div class="highlight-box">
+                    <strong>Fundación:</strong> LinkedIn fue fundada en diciembre de 2002 por Reid Hoffman junto con un equipo formado por ex colegas de PayPal y Socialnet, como Allen Blue, Eric Ly, Jean-Luc Vaillant y Konstantin Guericke. Lanzó su versión pública el 5 de mayo de 2003.
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">4,500</div>
+                        <div class="stat-label">Miembros primer mes</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100K</div>
+                        <div class="stat-label">Dic 2003</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">500K</div>
+                        <div class="stat-label">Mar 2004</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">1M</div>
+                        <div class="stat-label">Dic 2004</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>Primeras Estrategias de Monetización</h3>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date">2003</div>
+                        <p><strong>Modelo freemium:</strong> Desde sus primeros meses, ofrecía una cuenta gratuita y opciones premium con funciones ampliadas (suscripción).</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">2005</div>
+                        <p><strong>LinkedIn Jobs:</strong> Introdujo el servicio de ofertas de empleo para empresas; también lanzó suscripciones específicas como Business, Pro y Personal Plus.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">2005-2006</div>
+                        <p><strong>Publicidad (Marketing Solutions):</strong> Empezó a monetizar a través de publicidad dirigida a profesionales.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Marzo 2006</div>
+                        <p><strong>Rentabilidad inicial:</strong> Alcanzó su primer mes rentable en marzo de 2006; y en 2007 tuvo su primer año con beneficios.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Servicios Actuales -->
+        <div class="section-card">
+            <h2 class="section-title">🚀 Servicios Actuales que Ofrece LinkedIn</h2>
+            
+            <div class="subsection">
+                <h3>Evolución y Expansión de Servicios</h3>
+                
+                <div class="services-grid">
+                    <div class="service-item">
+                        <h4>📚 LinkedIn Learning</h4>
+                        <p>En 2015 adquirió Lynda.com y transformó su plataforma en LinkedIn Learning, ofreciendo cursos profesionales integrados al perfil.</p>
+                    </div>
+                    <div class="service-item">
+                        <h4>👥 Talent Solutions</h4>
+                        <p>Herramientas especializadas de reclutamiento para empresas, facilitando la búsqueda y contratación de talento.</p>
+                    </div>
+                    <div class="service-item">
+                        <h4>📈 Marketing Solutions</h4>
+                        <p>Publicidad segmentada en la plataforma, permitiendo a las empresas llegar a audiencias profesionales específicas.</p>
+                    </div>
+                    <div class="service-item">
+                        <h4>💼 Sales Solutions</h4>
+                        <p>Herramientas de ventas desarrolladas como parte de la oferta reestructurada por Jeff Weiner tras ser nombrado CEO en 2008.</p>
+                    </div>
+                    <div class="service-item">
+                        <h4>📰 LinkedIn Pulse</h4>
+                        <p>Newsletters, eventos virtuales, perfiles de empresa, contenido profesional y agregador de noticias integrado desde 2015.</p>
+                    </div>
+                    <div class="service-item">
+                        <h4>🤖 Integración con Microsoft e IA</h4>
+                        <p>Desde su adquisición por Microsoft en 2016, se ha integrado con Office 365 e impulsa funciones de IA como recomendaciones de empleo.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>Estado Actual (2023-2024)</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">1B+</div>
+                        <div class="stat-label">Usuarios registrados en 2024</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">200+</div>
+                        <div class="stat-label">Países con presencia</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">$26.2B</div>
+                        <div class="stat-label">Precio de adquisición por Microsoft</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard de Planes Adicionales -->
+        <div class="section-card dashboard">
+            <h2 class="section-title">☁️ Dashboard: Planes Cloud Computing Propuestos</h2>
+            <p style="font-size: 1.1rem; color: #666; margin-bottom: 30px; text-align: center;">
+                Servicios innovadores basados en Cloud Computing que LinkedIn podría implementar para revolucionar el networking profesional
+            </p>
+            
+            <div class="plans-grid">
+                <div class="plan-card">
+                    <div class="plan-name">LinkedIn Cloud Analytics</div>
+                    <div class="plan-price">$89<span>/mes</span></div>
+                    <div class="plan-description">Análisis avanzado de datos profesionales en la nube con IA</div>
+                    <ul class="plan-features">
+                        <li>Dashboard de métricas de networking</li>
+                        <li>Predicción de tendencias laborales con ML</li>
+                        <li>Análisis de competidores en tiempo real</li>
+                        <li>Reportes automatizados en la nube</li>
+                        <li>Integración con APIs de terceros</li>
+                        <li>Storage ilimitado de datos profesionales</li>
+                        <li>Procesamiento distribuido de big data</li>
+                    </ul>
+                    <button class="plan-button">Activar Analytics Cloud</button>
+                </div>
+
+                <div class="plan-card featured">
+                    <div class="featured-badge">Popular</div>
+                    <div class="plan-name">LinkedIn Workspace Cloud</div>
+                    <div class="plan-price">$149<span>/mes</span></div>
+                    <div class="plan-description">Entorno de trabajo colaborativo en la nube para equipos profesionales</div>
+                    <ul class="plan-features">
+                        <li>Oficinas virtuales 3D en la nube</li>
+                        <li>Colaboración en tiempo real multiplataforma</li>
+                        <li>Almacenamiento en cloud de 1TB por usuario</li>
+                        <li>Videoconferencias HD sin límites</li>
+                        <li>Integración con Microsoft 365 Cloud</li>
+                        <li>Backup automático y sincronización</li>
+                        <li>Acceso desde cualquier dispositivo</li>
+                        <li>APIs para desarrollo de apps corporativas</li>
+                    </ul>
+                    <button class="plan-button">Crear Workspace</button>
+                </div>
+
+                <div class="plan-card">
+                    <div class="plan-name">LinkedIn DevOps Cloud</div>
+                    <div class="plan-price">$299<span>/mes</span></div>
+                    <div class="plan-description">Plataforma completa de desarrollo y deployment para profesionales IT</div>
+                    <ul class="plan-features">
+                        <li>Repositorios Git privados ilimitados</li>
+                        <li>CI/CD pipelines automatizados</li>
+                        <li>Contenedores Docker gestionados</li>
+                        <li>Kubernetes clusters dedicados</li>
+                        <li>Monitoreo y logging avanzado</li>
+                        <li>Scaling automático de recursos</li>
+                        <li>Marketplace de microservicios</li>
+                        <li>Networking profesional de DevOps</li>
+                    </ul>
+                    <button class="plan-button">Iniciar DevOps</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
